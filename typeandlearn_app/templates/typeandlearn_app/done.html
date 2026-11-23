@@ -9,7 +9,11 @@
 <body>
     <main class="page-card">
         <h1>Lekce dokončena</h1>
+        {% if elapsed_time %}<p>Čas lekce: {{ elapsed_time }}</p>{% endif %}
         <a class="button-link" href="{% url 'input' %}">Nová lekce</a>
     </main>
+    <script>
+        try { sessionStorage.removeItem("typeandlearn-timer"); } catch {}
+    </script>
 </body>
 </html>

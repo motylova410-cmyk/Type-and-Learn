@@ -63,12 +63,14 @@ class InputPageTests(TestCase):
 
     def test_new_lesson_discards_current_lesson(self):
         self.client.post("/start/", {"text": LESSON_TEXT})
+        self.assertIn("lesson_id", self.client.session)
 
         response = self.client.post("/reset/")
 
         self.assertRedirects(response, "/")
         self.assertNotIn("sentences", self.client.session)
         self.assertNotIn("current_index", self.client.session)
+        self.assertNotIn("lesson_id", self.client.session)
         self.assertRedirects(self.client.get("/practice/"), "/")
 
     def test_wrong_text_does_not_advance_round(self):
@@ -99,6 +101,27 @@ class InputPageTests(TestCase):
         self.assertNotIn("sentences", self.client.session)
         self.assertNotIn("current_index", self.client.session)
         self.assertContains(self.client.get("/done/"), "Lekce dokončena")
+
+    def test_final_round_shows_elapsed_time_from_keystrokes(self):
+        self.client.post("/start/", {"text": "Český jazyk je krásný."})
+
+        response = self.client.post(
+            "/complete/", {"typed_text": "Český jazyk je krásný", "elapsed_ms": "65000"}
+        )
+
+        self.assertRedirects(response, "/done/")
+        self.assertContains(self.client.get("/done/"), "1:05")
+
+    def test_missing_or_invalid_elapsed_time_does_not_block_completion(self):
+        for elapsed in (None, "nan", "-1", "86400001"):
+            with self.subTest(elapsed=elapsed):
+                self.client.post("/start/", {"text": "Český jazyk je krásný."})
+                data = {"typed_text": "Český jazyk je krásný"}
+                if elapsed is not None:
+                    data["elapsed_ms"] = elapsed
+
+                self.assertRedirects(self.client.post("/complete/", data), "/done/")
+                self.assertNotContains(self.client.get("/done/"), "Čas lekce")
 
     def test_completion_without_lesson_returns_to_input(self):
         response = self.client.post("/complete/", {"typed_text": "Ahoj."})

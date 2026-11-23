@@ -19,6 +19,7 @@ V prohlížeči otevři `http://127.0.0.1:8000/`. Server ukončíš v terminálu
 1. Vlož český text alespoň o třech slovech a klikni na **Vytvořit lekci**. Python z něj vybere až pět krátkých úryvků v původním pořadí.
 2. Opisuj zobrazený úryvek. Správně napsaná část se zvýrazní zeleně. Při překlepu se znak zobrazí a další psaní se pozastaví, dokud ho nesmažeš klávesou Backspace.
 3. Po správném opsání celého úryvku se automaticky otevře další kolo. Po posledním kole se zobrazí stránka dokončení.
+   Pokud máš zapnutý JavaScript, uvidíš také čas od prvního do posledního úhozu včetně přestávek mezi nimi.
 4. Tlačítko **Nová lekce** na stránce cvičení zahodí dosavadní průběh a vrátí tě na začátek.
 
 Při vypnutém JavaScriptu lze úryvek napsat a odeslat tlačítkem **Zkontrolovat úryvek**. Pokud v něm je chyba, zůstane v poli k opravě. Na stránce opisování je také statická pomůcka českého QWERTZ prstokladu.

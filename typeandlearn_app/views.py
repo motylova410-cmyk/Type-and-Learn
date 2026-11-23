@@ -5,6 +5,14 @@ from uuid import uuid4
 from .excerpts import select_excerpts
 
 
+def lesson_id_for(request):
+    lesson_id = request.session.get("lesson_id")
+    if not lesson_id:
+        lesson_id = uuid4().hex
+        request.session["lesson_id"] = lesson_id
+    return lesson_id
+
+
 def input_view(request):
     return render(request, "typeandlearn_app/input.html")
 
@@ -43,7 +51,7 @@ def practice_view(request):
             "sentence": sentences[current_index],
             "round_number": current_index + 1,
             "total_rounds": len(sentences),
-            "lesson_id": request.session["lesson_id"],
+            "lesson_id": lesson_id_for(request),
         },
     )
 
@@ -67,7 +75,7 @@ def complete_view(request):
                 "sentence": sentences[current_index],
                 "round_number": current_index + 1,
                 "total_rounds": len(sentences),
-                "lesson_id": request.session["lesson_id"],
+                "lesson_id": lesson_id_for(request),
                 "error": "Úryvek ještě není správně opsaný.",
                 "typed_text": request.POST.get("typed_text", ""),
             },
@@ -92,6 +100,11 @@ def complete_view(request):
 
 
 def done_view(request):
+    sentences = request.session.get("sentences")
+    current_index = request.session.get("current_index")
+    if isinstance(sentences, list) and isinstance(current_index, int) and 0 <= current_index < len(sentences):
+        return redirect("practice")
+
     elapsed_ms = request.session.get("elapsed_ms")
     elapsed_time = None
     if isinstance(elapsed_ms, int) and 0 <= elapsed_ms <= 86_400_000:

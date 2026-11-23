@@ -61,6 +61,27 @@ class InputPageTests(TestCase):
 
         self.assertRedirects(response, "/")
 
+    def test_older_active_lesson_without_id_still_opens_and_handles_error(self):
+        self.client.post("/start/", {"text": LESSON_TEXT})
+        session = self.client.session
+        del session["lesson_id"]
+        session.save()
+
+        self.assertContains(self.client.get("/practice/"), "Ranní slunce svítí jasně")
+        self.assertIn("lesson_id", self.client.session)
+
+        session = self.client.session
+        del session["lesson_id"]
+        session.save()
+        self.assertContains(
+            self.client.post("/complete/", {"typed_text": "chyba"}),
+            "Úryvek ještě není správně opsaný",
+        )
+
+    def test_done_page_during_active_lesson_keeps_timer(self):
+        self.client.post("/start/", {"text": LESSON_TEXT})
+        self.assertRedirects(self.client.get("/done/"), "/practice/")
+
     def test_new_lesson_discards_current_lesson(self):
         self.client.post("/start/", {"text": LESSON_TEXT})
         self.assertIn("lesson_id", self.client.session)
@@ -166,4 +187,5 @@ class InputPageTests(TestCase):
         self.assertContains(practice, 'alt="Česká klávesnice QWERTZ s barevným prstokladem"')
         self.assertIsNotNone(finders.find("typeandlearn_app/keyboard-guide.svg"))
         self.assertNotContains(self.client.get("/"), "keyboard-guide.svg")
+        self.client.post("/reset/")
         self.assertNotContains(self.client.get("/done/"), "keyboard-guide.svg")

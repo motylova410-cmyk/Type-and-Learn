@@ -18,6 +18,21 @@ export function evaluateInput(target, value) {
   };
 }
 
+const TIMER_KEY = "typeandlearn-timer";
+
+export function getOrStartTimestamp(storage, lessonId, now) {
+  try {
+    const saved = JSON.parse(storage.getItem(TIMER_KEY));
+    if (saved?.lessonId === lessonId && Number.isFinite(saved.startedAt) && saved.startedAt <= now) {
+      return saved.startedAt;
+    }
+    storage.setItem(TIMER_KEY, JSON.stringify({ lessonId, startedAt: now }));
+  } catch {
+    // A blocked sessionStorage must not prevent typing.
+  }
+  return now;
+}
+
 
 function startTyping() {
   const targetElement = document.querySelector("[data-typing-target]");
@@ -29,12 +44,15 @@ function startTyping() {
   const feedback = document.querySelector("#typing-feedback");
   const progress = document.querySelector("#typing-progress");
   const checkButton = document.querySelector("#check-button");
+  const elapsedInput = document.querySelector("#elapsed-ms");
+  const lessonId = form.dataset.lessonId;
   let submitted = false;
+  let firstKeystrokeAt = null;
 
   progress.max = target.length;
   checkButton.hidden = true;
 
-  function update() {
+  function update(now = null) {
     const state = evaluateInput(target, input.value);
     input.value = state.visibleValue;
     input.classList.toggle("has-error", state.wrong);
@@ -53,11 +71,24 @@ function startTyping() {
 
     if (state.complete && !submitted) {
       submitted = true;
+      if (firstKeystrokeAt !== null) {
+        elapsedInput.value = Math.max(0, now - firstKeystrokeAt);
+      }
       form.requestSubmit();
     }
   }
 
-  input.addEventListener("input", update);
+  input.addEventListener("input", () => {
+    const now = Date.now();
+    if (input.value && firstKeystrokeAt === null) {
+      try {
+        firstKeystrokeAt = getOrStartTimestamp(sessionStorage, lessonId, now);
+      } catch {
+        firstKeystrokeAt = now;
+      }
+    }
+    update(now);
+  });
   input.addEventListener("paste", (event) => event.preventDefault());
   input.addEventListener("drop", (event) => event.preventDefault());
   input.addEventListener("beforeinput", (event) => {

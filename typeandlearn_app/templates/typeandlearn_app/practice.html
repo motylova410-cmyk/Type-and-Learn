@@ -13,8 +13,9 @@
         <h1>Opiš tento úryvek</h1>
         <p id="target-text" class="target-text" data-typing-target>{{ sentence }}</p>
         {% if error %}<p role="alert">{{ error }}</p>{% endif %}
-        <form id="typing-form" method="post" action="{% url 'complete' %}">
+        <form id="typing-form" method="post" action="{% url 'complete' %}" data-lesson-id="{{ lesson_id }}">
             {% csrf_token %}
+            <input id="elapsed-ms" name="elapsed_ms" type="hidden">
             <label for="typed-text">Tvůj text</label>
             <input id="typed-text" name="typed_text" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="{{ typed_text }}" autofocus>
             <p id="typing-feedback" class="feedback" role="status" aria-live="polite"></p>

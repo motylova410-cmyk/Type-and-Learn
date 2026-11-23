@@ -1,0 +1,22 @@
+<!doctype html>
+{% load static %}
+<html lang="cs">
+<head>
+    <meta charset="utf-8">
+    <title>Type & Learn</title>
+    <link rel="stylesheet" href="{% static 'typeandlearn_app/style.css' %}">
+</head>
+<body>
+    <main class="page-card">
+        <h1>Vlož svůj text</h1>
+        <p>Z českého textu vybereme až pět krátkých úryvků. Každý bude jedno kolo.</p>
+        {% if error %}<p class="feedback" role="alert">{{ error }}</p>{% endif %}
+        <form method="post" action="{% url 'start' %}">
+            {% csrf_token %}
+            <label for="source-text">Text k procvičování</label>
+            <textarea id="source-text" name="text" rows="8" required>{{ text }}</textarea>
+            <button type="submit">Vytvořit lekci</button>
+        </form>
+    </main>
+</body>
+</html>

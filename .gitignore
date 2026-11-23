@@ -1,0 +1,7 @@
+.venv/
+.uv-cache/
+.superpowers/
+__pycache__/
+*.pyc
+db.sqlite3
+.typeandlearn-secret

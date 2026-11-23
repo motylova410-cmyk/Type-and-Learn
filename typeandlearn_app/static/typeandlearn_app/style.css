@@ -1,0 +1,158 @@
+:root {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #172033;
+  background: #f4f7fb;
+}
+
+body {
+  margin: 0;
+}
+
+.page-card {
+  max-width: 720px;
+  margin: 8vh auto;
+  padding: 2rem;
+  background: white;
+  border: 1px solid #dce4ef;
+  border-radius: 18px;
+  box-shadow: 0 12px 32px rgb(28 49 83 / 8%);
+}
+
+.practice-card {
+  max-width: 840px;
+}
+
+.eyebrow {
+  color: #596b83;
+  font-size: .9rem;
+}
+
+h1 {
+  margin: .4rem 0 1.8rem;
+  font-size: 1.8rem;
+}
+
+.target-text {
+  min-height: 3rem;
+  margin: 0 0 2rem;
+  font-size: 1.5rem;
+  line-height: 1.6;
+  font-weight: 600;
+}
+
+.correct-text {
+  color: #17803d;
+}
+
+.remaining-text {
+  color: #334155;
+}
+
+.expected-error {
+  color: #c51d2d;
+  background: #fee2e2;
+}
+
+label {
+  display: block;
+  margin-bottom: .5rem;
+  font-weight: 600;
+}
+
+input,
+textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: .9rem 1rem;
+  border: 2px solid #b5c3d5;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 1.1rem;
+}
+
+input:focus,
+textarea:focus {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+input.has-error {
+  border-color: #c51d2d;
+}
+
+.feedback {
+  min-height: 1.4rem;
+  color: #c51d2d;
+  font-size: .9rem;
+}
+
+progress {
+  display: block;
+  width: 100%;
+  height: .6rem;
+  margin: 0 0 1.5rem;
+}
+
+button {
+  padding: .8rem 1.2rem;
+  border: 0;
+  border-radius: 10px;
+  color: white;
+  background: #2563eb;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+textarea {
+  display: block;
+  margin-bottom: 1.5rem;
+  resize: vertical;
+}
+
+.button-link {
+  display: inline-block;
+  padding: .8rem 1.2rem;
+  border-radius: 10px;
+  color: white;
+  background: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+button[hidden] {
+  display: none;
+}
+
+.reset-form {
+  margin-top: 1rem;
+}
+
+.secondary-button {
+  color: #334155;
+  background: #e9eff7;
+}
+
+.keyboard-guide {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #dce4ef;
+}
+
+.keyboard-guide h2 {
+  margin: 0 0 1rem;
+  font-size: 1.2rem;
+}
+
+.keyboard-guide img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 760px) {
+  .page-card {
+    margin: 1rem;
+    padding: 1.4rem;
+  }
+}

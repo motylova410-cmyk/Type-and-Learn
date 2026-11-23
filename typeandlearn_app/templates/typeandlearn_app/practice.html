@@ -1,0 +1,34 @@
+<!doctype html>
+{% load static %}
+<html lang="cs">
+<head>
+    <meta charset="utf-8">
+    <title>Opisování · Type & Learn</title>
+    <link rel="stylesheet" href="{% static 'typeandlearn_app/style.css' %}">
+    <script type="module" src="{% static 'typeandlearn_app/typing.mjs' %}"></script>
+</head>
+<body>
+    <main class="page-card practice-card">
+        <p class="eyebrow">Kolo {{ round_number }} ze {{ total_rounds }}</p>
+        <h1>Opiš tento úryvek</h1>
+        <p id="target-text" class="target-text" data-typing-target>{{ sentence }}</p>
+        {% if error %}<p role="alert">{{ error }}</p>{% endif %}
+        <form id="typing-form" method="post" action="{% url 'complete' %}">
+            {% csrf_token %}
+            <label for="typed-text">Tvůj text</label>
+            <input id="typed-text" name="typed_text" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="{{ typed_text }}" autofocus>
+            <p id="typing-feedback" class="feedback" role="status" aria-live="polite"></p>
+            <progress id="typing-progress" value="0" max="100"></progress>
+            <button id="check-button" type="submit">Zkontrolovat úryvek</button>
+        </form>
+        <form class="reset-form" method="post" action="{% url 'reset' %}">
+            {% csrf_token %}
+            <button class="secondary-button" type="submit">Nová lekce</button>
+        </form>
+        <section class="keyboard-guide" aria-labelledby="keyboard-guide-heading">
+            <h2 id="keyboard-guide-heading">Prstoklad české klávesnice</h2>
+            <img src="{% static 'typeandlearn_app/keyboard-guide.svg' %}" alt="Česká klávesnice QWERTZ s barevným prstokladem" width="940" height="610">
+        </section>
+    </main>
+</body>
+</html>

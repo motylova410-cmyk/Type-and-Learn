@@ -1,0 +1,28 @@
+name: Testy
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  django-tests:
+    name: Django testy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Stáhni kód
+        uses: actions/checkout@v7
+
+      - name: Připrav uv a Python
+        uses: astral-sh/setup-uv@v9
+        with:
+          python-version: "3.15"
+
+      - name: Nainstaluj závislosti
+        run: uv sync --locked
+
+      - name: Spusť Django testy
+        run: uv run --locked python manage.py test --noinput --verbosity 2

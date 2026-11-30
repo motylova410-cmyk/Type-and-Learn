@@ -19,7 +19,7 @@ jobs:
       - name: Připrav uv a Python
         uses: astral-sh/setup-uv@v9
         with:
-          python-version: "3.15"
+          python-version: "3.13"
 
       - name: Nainstaluj závislosti
         run: uv sync --locked
